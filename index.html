@@ -100,13 +100,13 @@
     <div class="container mx-auto px-4">
       <div class="cat-nav-inner">
         <a href="/products" class="active"><i class="fas fa-th"></i> All</a>
-        <a href="/products#phones"><i class="fas fa-mobile-screen"></i> Phones</a>
-        <a href="/products#audio"><i class="fas fa-headphones"></i> Audio</a>
-        <a href="/products#accessories"><i class="fas fa-plug"></i> Accessories</a>
-        <a href="/products#tops"><i class="fas fa-shirt"></i> Tops</a>
-        <a href="/products#bottoms"><i class="fas fa-person"></i> Bottoms</a>
-        <a href="/products#shoes"><i class="fas fa-shoe-prints"></i> Shoes</a>
-        <a href="/products#dresses"><i class="fas fa-vest"></i> Dresses</a>
+        <a href="/products?cat=cat_electronics"><i class="fas fa-bolt"></i> Electronics</a>
+        <a href="/products?cat=cat_fashion"><i class="fas fa-shirt"></i> Fashion</a>
+        <a href="/products?cat=cat_home_kitchen"><i class="fas fa-house"></i> Home & Kitchen</a>
+        <a href="/products?cat=cat_beauty"><i class="fas fa-spray-can"></i> Beauty</a>
+        <a href="/products?cat=cat_baby"><i class="fas fa-baby"></i> Baby & Kids</a>
+        <a href="/products?cat=cat_automotive"><i class="fas fa-car"></i> Automotive</a>
+        <a href="/products?cat=cat_office"><i class="fas fa-briefcase"></i> Office & Lifestyle</a>
         <a href="/about"><i class="fas fa-circle-info"></i> About</a>
         <a href="/contact"><i class="fas fa-phone"></i> Contact</a>
       </div>
@@ -124,8 +124,13 @@
   <nav class="flex flex-col gap-1 text-base font-semibold">
     <a href="/" class="py-2.5 text-yellow-700 border-l-4 border-yellow-600 pl-3">Home</a>
     <a href="/products" class="py-2.5 text-gray-700 pl-3">All Products</a>
-    <a href="/products#electronics" class="py-2.5 text-gray-700 pl-3"><i class="fas fa-bolt w-5"></i>Electronics</a>
-    <a href="/products#fashion" class="py-2.5 text-gray-700 pl-3"><i class="fas fa-shirt w-5"></i>Fashion</a>
+    <a href="/products?cat=cat_electronics" class="py-2.5 text-gray-700 pl-3"><i class="fas fa-bolt w-5"></i>Electronics</a>
+    <a href="/products?cat=cat_fashion" class="py-2.5 text-gray-700 pl-3"><i class="fas fa-shirt w-5"></i>Fashion</a>
+    <a href="/products?cat=cat_home_kitchen" class="py-2.5 text-gray-700 pl-3"><i class="fas fa-house w-5"></i>Home & Kitchen</a>
+    <a href="/products?cat=cat_beauty" class="py-2.5 text-gray-700 pl-3"><i class="fas fa-spray-can w-5"></i>Beauty</a>
+    <a href="/products?cat=cat_baby" class="py-2.5 text-gray-700 pl-3"><i class="fas fa-baby w-5"></i>Baby & Kids</a>
+    <a href="/products?cat=cat_automotive" class="py-2.5 text-gray-700 pl-3"><i class="fas fa-car w-5"></i>Automotive</a>
+    <a href="/products?cat=cat_office" class="py-2.5 text-gray-700 pl-3"><i class="fas fa-briefcase w-5"></i>Office & Lifestyle</a>
     <a href="/about" class="py-2.5 text-gray-700 pl-3">About</a>
     <a href="/contact" class="py-2.5 text-gray-700 pl-3">Contact</a>
     <a href="/login" class="py-2.5 text-gray-700 pl-3" data-guest-link><i class="fas fa-user w-5"></i>My Account</a>
@@ -149,19 +154,19 @@
           <span class="eyebrow"><i class="fas fa-fire"></i> Trending now</span>
           <h2>African Print Fashion<br><span class="accent">Trendy & Authentic</span></h2>
           <p>Dresses, shirts, shoes & accessories — fresh drops every week</p>
-          <a href="/products#fashion" class="cta">Shop fashion <i class="fas fa-arrow-right"></i></a>
+          <a href="/products?cat=cat_fashion" class="cta">Shop fashion <i class="fas fa-arrow-right"></i></a>
         </div>
         <div class="hero-slide" style="background:linear-gradient(90deg,rgba(15,15,15,.92) 0%,rgba(15,15,15,.65) 50%,rgba(15,15,15,.3) 100%), url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=80'); background-size: cover; background-position: center;">
           <span class="eyebrow"><i class="fas fa-bolt"></i> Hot deal</span>
           <h2>Premium Audio<br><span class="accent">Noise Cancelling</span></h2>
           <p>Wireless earbuds, speakers & headphones — up to 40% off</p>
-          <a href="/products#audio" class="cta">Shop audio <i class="fas fa-arrow-right"></i></a>
+          <a href="/products?cat=cat_electronics" class="cta">Shop electronics <i class="fas fa-arrow-right"></i></a>
         </div>
         <div class="hero-slide" style="background:linear-gradient(90deg,rgba(15,15,15,.92) 0%,rgba(15,15,15,.65) 50%,rgba(15,15,15,.3) 100%), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=80'); background-size: cover; background-position: center;">
           <span class="eyebrow"><i class="fas fa-mobile-screen"></i> New arrivals</span>
           <h2>Latest Smartphones<br><span class="accent">Up to 30% Off</span></h2>
           <p>Tecno, Infinix, Samsung & more — genuine with warranty</p>
-          <a href="/products#phones" class="cta">Shop phones <i class="fas fa-arrow-right"></i></a>
+          <a href="/products?cat=cat_electronics" class="cta">Shop phones <i class="fas fa-arrow-right"></i></a>
         </div>
         <div class="hero-dots" id="heroDots">
           <span class="active" data-slide="0"></span><span data-slide="1"></span><span data-slide="2"></span>
@@ -214,70 +219,98 @@
   </section>
 
   <!-- ===== Shop Fashion ===== -->
-  <section class="px-4 pt-10 shop-section" id="fashion">
+  <section class="px-4 pt-10 shop-section" id="cat_fashion">
     <div class="container mx-auto">
       <div class="shop-section-head">
         <div class="title">
           <div class="icon-wrap icon-fashion"><i class="fas fa-shirt"></i></div>
           <div>
-            <h2>Shop Fashion</h2>
-            <div class="sub">Clothes, shoes & accessories</div>
+            <h2>Fashion</h2>
+            <div class="sub">Clothing, shoes, handbags & accessories</div>
           </div>
         </div>
-        <a href="/products#fashion" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
+        <a href="/products?cat=cat_fashion" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
       </div>
-      <div id="fashionGrid" class="prod-grid"></div>
+      <div id="cat_fashion_grid" class="prod-grid"></div>
     </div>
   </section>
 
-  <!-- ===== Shop Phones ===== -->
-  <section class="px-4 pt-10 shop-section" id="phones">
+  <!-- ===== Shop Electronics ===== -->
+  <section class="px-4 pt-10 shop-section" id="cat_electronics">
     <div class="container mx-auto">
       <div class="shop-section-head">
         <div class="title">
-          <div class="icon-wrap icon-phones"><i class="fas fa-mobile-screen"></i></div>
+          <div class="icon-wrap icon-phones"><i class="fas fa-bolt"></i></div>
           <div>
-            <h2>Shop Phones</h2>
-            <div class="sub">Smartphones & feature phones</div>
+            <h2>Electronics & Gadgets</h2>
+            <div class="sub">Phones, tablets, earphones, smartwatches & more</div>
           </div>
         </div>
-        <a href="/products#phones" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
+        <a href="/products?cat=cat_electronics" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
       </div>
-      <div id="phonesGrid" class="prod-grid"></div>
+      <div id="cat_electronics_grid" class="prod-grid"></div>
     </div>
   </section>
 
-  <!-- ===== Shop Audio ===== -->
-  <section class="px-4 pt-10 shop-section" id="audio">
+  <!-- ===== Home & Kitchen ===== -->
+  <section class="px-4 pt-10 shop-section" id="cat_home_kitchen">
     <div class="container mx-auto">
       <div class="shop-section-head">
         <div class="title">
-          <div class="icon-wrap icon-audio"><i class="fas fa-headphones"></i></div>
+          <div class="icon-wrap" style="background:linear-gradient(135deg,#fbbf24,#f59e0b)"><i class="fas fa-house"></i></div>
           <div>
-            <h2>Shop Audio</h2>
-            <div class="sub">Earbuds, speakers & headphones</div>
+            <h2>Home & Kitchen</h2>
+            <div class="sub">Appliances, kitchenware & home décor</div>
           </div>
         </div>
-        <a href="/products#audio" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
+        <a href="/products?cat=cat_home_kitchen" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
       </div>
-      <div id="audioGrid" class="prod-grid"></div>
+      <div id="cat_home_kitchen_grid" class="prod-grid"></div>
     </div>
   </section>
 
-  <!-- ===== Electronics accessories ===== -->
-  <section class="px-4 pt-10 shop-section" id="electronics">
+  <!-- ===== Baby & Children ===== -->
+  <section class="px-4 pt-10 shop-section" id="cat_baby">
     <div class="container mx-auto">
       <div class="shop-section-head">
         <div class="title">
-          <div class="icon-wrap icon-phones" style="background:linear-gradient(135deg,#34d399,#10b981)"><i class="fas fa-plug"></i></div>
+          <div class="icon-wrap" style="background:linear-gradient(135deg,#a78bfa,#c4b5fd)"><i class="fas fa-baby"></i></div>
           <div>
-            <h2>Electronics Accessories</h2>
-            <div class="sub">Chargers, power banks & gadgets</div>
+            <h2>Baby & Children</h2>
+            <div class="sub">Baby essentials, toys & educational products</div>
           </div>
         </div>
-        <a href="/products#accessories" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
+        <a href="/products?cat=cat_baby" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
       </div>
-      <div id="electronicsGrid" class="prod-grid"></div>
+      <div id="cat_baby_grid" class="prod-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== Automotive ===== -->
+  <section class="px-4 pt-10 shop-section" id="cat_automotive">
+    <div class="container mx-auto">
+      <div class="shop-section-head">
+        <div class="title">
+          <div class="icon-wrap" style="background:linear-gradient(135deg,#6b7280,#9ca3af)"><i class="fas fa-car"></i></div>
+          <div>
+            <h2>Automotive</h2>
+            <div class="sub">Car gadgets & vehicle accessories</div>
+          </div>
+        </div>
+        <a href="/products?cat=cat_automotive" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div id="cat_automotive_grid" class="prod-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== Sourcing CTA ===== -->
+  <section class="px-4 py-10">
+    <div class="container mx-auto">
+      <div class="cute-grad-gold rounded-3xl p-8 text-center text-white relative overflow-hidden">
+        <h2 class="text-2xl font-extrabold mb-3">Can't find what you're looking for?</h2>
+        <p class="opacity-90 mb-5">Seen a product on TikTok, Instagram, or Alibaba? We'll source it for you from China and other markets!</p>
+        <a href="/sourcing" class="cute-btn bg-white text-yellow-700 font-bold px-8 py-3 rounded-full"><i class="fas fa-globe mr-2"></i>Request a Product</a>
+      </div>
     </div>
   </section>
 
@@ -437,13 +470,26 @@
     var waMsg = encodeURIComponent('Hello Next Wave Trends!\n\nI want to order:\n*'+p.name+'*\nPrice: '+money(p.price)+'\n\nIs it available?');
     var WA = '254759051333';
     var inStock = p.inStock !== undefined ? p.inStock !== false : inStockFor(p.id);
-    var soldOverlay = inStock ? '' : '<div class="absolute inset-0 bg-black/50 flex items-center justify-center z-10 pointer-events-none"><span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">SOLD OUT</span></div>';
-    var addBtn = inStock
-      ? '<button onclick="ctw.addToCart(\''+p.id+'\')" class="add-btn flex-1"><i class="fas fa-cart-plus"></i> <span class="hidden sm:inline">Add to cart</span><span class="sm:hidden">Add</span></button>'
-      : '<button disabled class="add-btn flex-1 opacity-50 cursor-not-allowed">Sold out</button>';
+    var orderingType = p.ordering_type || p.orderingType || 'available';
+    var statusBadge = '';
+    if(orderingType === 'pre_order') statusBadge = '<span class="status-badge status-pre-order">PRE-ORDER</span>';
+    else if(orderingType === 'on_request') statusBadge = '<span class="status-badge status-on-request">ON REQUEST</span>';
+    else if(orderingType === 'out_of_stock' || !inStock) statusBadge = '<span class="status-badge status-out-stock">OUT OF STOCK</span>';
+    else statusBadge = '<span class="status-badge status-available">AVAILABLE</span>';
+    var soldOverlay = (orderingType === 'out_of_stock' || !inStock) ? '<div class="absolute inset-0 bg-black/50 flex items-center justify-center z-10 pointer-events-none"><span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">SOLD OUT</span></div>' : '';
+    var addBtn = '';
+    if(orderingType === 'on_request'){
+      addBtn = '<a href="/sourcing" class="add-btn flex-1" style="background:#f59e0b;color:#fff"><i class="fas fa-quote-right"></i> <span class="hidden sm:inline">Request Quote</span><span class="sm:hidden">Quote</span></a>';
+    } else if(orderingType === 'pre_order'){
+      addBtn = '<button onclick="ctw.addToCart(\''+p.id+'\')" class="add-btn flex-1" style="background:#3b82f6;color:#fff"><i class="fas fa-clock"></i> <span class="hidden sm:inline">Pre-Order</span><span class="sm:hidden">Pre</span></button>';
+    } else if(orderingType === 'out_of_stock' || !inStock){
+      addBtn = '<button disabled class="add-btn flex-1 opacity-50 cursor-not-allowed">Sold out</button>';
+    } else {
+      addBtn = '<button onclick="ctw.addToCart(\''+p.id+'\')" class="add-btn flex-1"><i class="fas fa-cart-plus"></i> <span class="hidden sm:inline">Add to cart</span><span class="sm:hidden">Add</span></button>';
+    }
     return '<div class="prod-card cute-card'+(inStock?'':' opacity-75')+'">'
       + '<a href="/product?id='+p.id+'" class="block relative">'
-      + '<div class="img-wrap relative">'+discBadge+newBadge+soldOverlay+'<button class="wish-btn" onclick="event.preventDefault();this.classList.toggle(\'active\')"><i class="fas fa-heart"></i></button><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"></div>'
+      + '<div class="img-wrap relative">'+discBadge+newBadge+statusBadge+soldOverlay+'<button class="wish-btn" onclick="event.preventDefault();this.classList.toggle(\'active\')"><i class="fas fa-heart"></i></button><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"></div>'
       + '<div class="body">'
       + '<div class="name">'+p.name+'</div>'
       + '<div class="rating">'+stars(p.rating)+' <span>'+p.rating+' ('+p.reviews+')</span></div>'
@@ -460,10 +506,12 @@
   }
   // Flash deals = products with discount
   renderGrid('flashGrid', function(p){return p.oldPrice && p.oldPrice>p.price;});
-  renderGrid('phonesGrid', function(p){return p.sub==='Phones';});
-  renderGrid('audioGrid', function(p){return p.sub==='Audio';});
-  renderGrid('fashionGrid', function(p){return p.cat==='fashion';});
-  renderGrid('electronicsGrid', function(p){return p.cat==='electronics' && p.sub!=='Phones' && p.sub!=='Audio';});
+  // Category grids — all 8 categories
+  renderGrid('cat_electronics_grid', function(p){return p.cat==='cat_electronics';});
+  renderGrid('cat_fashion_grid', function(p){return p.cat==='cat_fashion';});
+  renderGrid('cat_home_kitchen_grid', function(p){return p.cat==='cat_home_kitchen';});
+  renderGrid('cat_baby_grid', function(p){return p.cat==='cat_baby';});
+  renderGrid('cat_automotive_grid', function(p){return p.cat==='cat_automotive';});
   // Recommended for You = mix of top-rated + discounted products across categories
   renderGrid('recommendedGrid', function(p){return p.rating >= 4.6 || (p.badge === 'Hot') || (p.badge === 'Best');});
   window.ctw.card = card;

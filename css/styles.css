@@ -111,6 +111,13 @@ body{font-family:'Poppins',system-ui,sans-serif;margin:0;color:var(--ink);backgr
 .prod-card:hover .img-wrap img{transform:scale(1.06)}
 .discount-badge{position:absolute;top:.5rem;left:.5rem;background:#0f0f0f;color:#f0b000;font-size:.7rem;font-weight:800;padding:.2rem .5rem;border-radius:.4rem;z-index:2}
 .new-badge{position:absolute;top:.5rem;right:.5rem;background:#f0b000;color:#0f0f0f;font-size:.65rem;font-weight:700;padding:.2rem .5rem;border-radius:.4rem;z-index:2}
+
+/* Availability status badges */
+.status-badge{position:absolute;top:.5rem;left:50%;transform:translateX(-50%);font-size:.6rem;font-weight:800;padding:.2rem .5rem;border-radius:.4rem;z-index:2;white-space:nowrap}
+.status-available{background:#10b981;color:#fff}
+.status-pre-order{background:#3b82f6;color:#fff}
+.status-on-request{background:#f59e0b;color:#fff}
+.status-out-stock{background:#ef4444;color:#fff}
 .prod-card .body{padding:.7rem .8rem .8rem;display:flex;flex-direction:column;flex:1}
 .prod-card .name{font-size:.82rem;font-weight:600;color:#1f2937;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.1rem}
 .prod-card .price-row{margin-top:.4rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
@@ -123,6 +130,33 @@ body{font-family:'Poppins',system-ui,sans-serif;margin:0;color:var(--ink);backgr
 .prod-card .wa-btn{background:#25d366;color:#fff;flex:0 0 40px;justify-content:center;border-radius:.5rem;transition:background .2s,transform .15s}
 .prod-card .wa-btn:hover{background:#1da851;transform:scale(1.05)}
 .prod-card .wa-btn i{font-size:1rem}
+
+/* ---------- Mobile: enforce TWO product columns at all small widths (320px-430px) ---------- */
+@media(max-width:430px){
+  .prod-grid{
+    display:grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap:.5rem !important;
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+  }
+  .prod-card{
+    width:100%;
+    min-width:0;
+    overflow:hidden;
+  }
+  .prod-card .img-wrap{
+    aspect-ratio:1/1 !important;
+    width:100% !important;
+    padding:.3rem !important;
+  }
+  .prod-card .img-wrap img{
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+  }
+}
 
 /* ---------- Mobile: compact product cards ---------- */
 @media(max-width:639px){
@@ -325,3 +359,172 @@ body.dark .search-input{background:#222;border-color:#444;color:#fff}
 body.dark .service-item{background:#1a1a1a;border-color:#2a2a2a}
 body.dark .shop-section-head .sub{color:#888}
 body.dark .flash-bar{background:linear-gradient(120deg,#0f0f0f,#222)}
+
+/* ===== Very small phones (320px - 374px) ===== */
+@media(max-width:374px){
+  /* Product cards: tighter padding */
+  .prod-card .body{padding:.45rem .5rem .5rem}
+  .prod-card .name{font-size:.7rem;min-height:1.9rem}
+  .prod-card .price{font-size:.8rem}
+  .prod-card .add-btn{padding:.35rem;font-size:.65rem}
+  .prod-card .wa-btn{flex:0 0 32px;padding:.35rem 0 !important}
+  .prod-card .wa-btn i{font-size:.8rem}
+
+  /* Cart page: smaller images on tiny screens */
+  #pageCart .cute-card img{width:56px;height:56px}
+
+  /* Wishlist page: smaller images */
+  .wishlist-item img{width:72px;height:72px}
+
+  /* Orders page: smaller images */
+  .order-item img{width:64px;height:64px}
+
+  /* Header: tighter spacing */
+  .brand-name{font-size:.8rem}
+  .brand-name .accent{font-size:.52rem;letter-spacing:.1em}
+  .logo-img{width:34px;height:34px;border-width:1.5px}
+
+  /* Mobile nav menu items */
+  .mobile-menu nav a{font-size:.95rem;py-2}
+  .mobile-menu .logo-img{width:36px;height:36px}
+
+  /* Checkout: compact step indicators */
+  #step1Indicator, #step2Indicator, #step3Indicator{gap:.75rem}
+  #step1Indicator span, #step2Indicator span, #step3Indicator span{width:5px;height:5px}
+  .mpesa-step-number{width:1.75rem;height:1.75rem;font-size:.75rem}
+  .payment-method{padding:1rem}
+  .payment-method-icon{width:2.5rem;height:2.5rem;font-size:1.25rem}
+
+  /* Bottom nav: smaller text */
+  .bottom-nav-item{font-size:.55rem}
+  .bottom-nav-item i{font-size:1rem}
+
+  /* Toast: smaller */
+  .toast{font-size:.8rem;padding:.7rem 1rem}
+}
+
+/* ===== Small phones (375px - 430px) ===== */
+@media(min-width:375px) and (max-width:430px){
+  .prod-card .name{font-size:.75rem}
+  .wishlist-item img{width:80px;height:80px}
+  .order-item img{width:72px;height:72px}
+}
+
+/* ===== Cart page: mobile layout polish ===== */
+@media(max-width:639px){
+  #pageCart .cute-card{padding:.75rem}
+  #pageCart .cute-card img{width:64px;height:64px}
+  .cart-summary,.cart-summary *{font-size:.9rem}
+  .cute-card p-6{padding:1rem} /* override Tailwind if needed */
+}
+
+/* ===== Wishlist page: mobile layout polish ===== */
+@media(max-width:639px){
+  .wishlist-item{padding:1rem .75rem}
+  .wishlist-item img{width:80px;height:80px;border-radius:.75rem}
+  .wishlist-item-actions button{font-size:.8rem;padding:.5rem .75rem}
+  #recentlyViewed{grid-template-columns:repeat(2,1fr);gap:.5rem}
+}
+
+/* ===== Orders page: mobile layout polish ===== */
+@media(max-width:639px){
+  .order-card{padding:1rem}
+  .order-item{padding:.75rem 0}
+  .order-item img{width:72px;height:72px;border-radius:.75rem}
+  .order-item-details .order-item-name{font-size:.85rem}
+  .order-actions button{font-size:.8rem;padding:.5rem 1rem}
+  .order-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .order-tab{white-space:nowrap;padding:.6rem .9rem;font-size:.85rem}
+}
+
+/* ===== Checkout page: mobile polish ===== */
+@media(max-width:639px){
+  .checkout-container{padding:0 .5rem}
+  .checkout-grid{gap:1rem}
+  .payment-method{padding:1rem}
+  .payment-method-icon{width:2.75rem;height:2.75rem}
+  .delivery-option{padding:1rem}
+  .delivery-option .w-12{width:3rem;height:3rem}
+  .qty-sel button{width:36px;height:36px}
+  .qty-sel span{width:42px}
+  .detail-btn{padding:.8rem;font-size:.9rem}
+  .main-img{min-height:260px}
+  .thumb{width:56px;height:56px}
+}
+
+/* ===== Product detail page: mobile polish ===== */
+@media(max-width:639px){
+  .product-detail .grid{gap:.75rem}
+  .main-img{min-height:250px}
+  .thumbs{justify-content:center}
+  .thumb{width:56px;height:56px}
+  .detail-btn{width:100%;justify-content:center;padding:1rem}
+  .grid.grid-cols-1.sm\:grid-cols-2{gap:.75rem}
+  .grid.grid-cols-3.gap-3{grid-template-columns:repeat(2,1fr);gap:.5rem}
+  .grid.grid-cols-3.gap-3 > div{font-size:.7rem}
+  .grid.grid-cols-3.gap-3 > div i{font-size:.9rem}
+}
+
+/* ===== Login page: mobile polish ===== */
+@media(max-width:639px){
+  .auth-body{padding:1rem .9rem 0}
+  .auth-intro{padding:1.25rem .9rem .5rem}
+  .auth-tabs{margin-top:.75rem}
+  .auth-tab{padding:.7rem;font-size:.85rem}
+  .auth-field{margin-bottom:.75rem}
+  .auth-input{padding:.75rem 1rem .75rem 2.6rem;font-size:.9rem}
+  .auth-submit{padding:.85rem;font-size:.9rem}
+  .auth-help{padding:.9rem;margin:.75rem 0 1rem}
+  .auth-help-row{padding:.5rem 0}
+  .auth-switch{margin:0 0 1rem}
+  .otp-box{width:40px;height:48px;font-size:1.25rem}
+  .auth-demo{font-size:.7rem;padding:.5rem .6rem}
+}
+
+/* ===== Footer: mobile polish ===== */
+@media(max-width:639px){
+  footer .container{grid-template-columns:1fr;gap:1.5rem}
+  footer .container > div{text-align:center}
+  footer .container .flex{justify-content:center}
+  footer ul.space-y-2{text-align:center;display:flex;flex-direction:column;align-items:center}
+  footer ul.space-y-2 li{margin:.25rem 0}
+}
+
+/* ===== Header top bar: mobile polish ===== */
+@media(max-width:639px){
+  #topBar .container{font-size:.65rem;padding:0 .5rem}
+  #topBar .container i{font-size:.7rem}
+}
+
+/* ===== Mobile hamburger button: ensure consistent ===== */
+@media(max-width:639px){
+  #menuBtn{color:#0f0f0f;background:none;border:none;padding:.25rem}
+  #menuBtn i{font-size:1.3rem}
+  #menuClose{color:#0f0f0f;background:none;border:none}
+  #menuClose i{font-size:1.5rem}
+}
+
+/* ===== Service strip: mobile polish ===== */
+@media(max-width:639px){
+  .service-strip{grid-template-columns:repeat(2,1fr);gap:.5rem}
+  .service-item{padding:.6rem .4rem}
+  .service-item i{width:28px;height:28px;font-size:.8rem}
+  .service-item .t{font-size:.68rem}
+  .service-item .s{font-size:.6rem}
+}
+
+/* ===== Shop section heads: mobile polish ===== */
+@media(max-width:639px){
+  .shop-section-head{margin-bottom:.6rem}
+  .shop-section-head h2{font-size:1rem}
+  .shop-section-head .sub{font-size:.62rem}
+  .shop-section-head .view-all{font-size:.68rem}
+}
+
+/* ===== Hero banner: additional small phone tweaks ===== */
+@media(max-width:374px){
+  .hero-slide{padding:.75rem .85rem}
+  .hero-slide h2{font-size:.9rem}
+  .hero-slide p{font-size:.62rem}
+  .hero-slide .cta{padding:.35rem .8rem;font-size:.62rem}
+}

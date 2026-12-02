@@ -187,7 +187,7 @@
 
     // Breadcrumb
     document.getElementById('crumbCat').textContent = p.sub;
-    document.getElementById('crumbCat').href = '/products#' + p.sub.toLowerCase();
+    document.getElementById('crumbCat').href = '/products?cat=' + p.cat;
     document.getElementById('crumbName').textContent = p.name;
 
     var gallery = images.map(function(src,i){
@@ -196,6 +196,39 @@
 
     var waMsg = encodeURIComponent('Hello Next Wave Trends!\n\nI want to order:\n*'+p.name+'*\nPrice: '+money(p.price)+'\n\nIs it available?');
     var buyMsg = encodeURIComponent('Hello Next Wave Trends!\n\nI want to BUY NOW:\n*'+p.name+'*\nPrice: '+money(p.price)+'\nQuantity: 1\n\nPlease confirm availability and delivery.');
+
+    // Availability status
+    var orderingType = p.ordering_type || p.orderingType || 'available';
+    var statusInfo = {
+      'available': { label: 'Available for Order', color: 'green', icon: 'check-circle', text: 'In stock — ready to ship' },
+      'pre_order': { label: 'Pre-Order', color: 'blue', icon: 'clock', text: 'Pre-order — arrives in ' + (p.estimated_arrival || '2-3 weeks') },
+      'on_request': { label: 'Available on Request', color: 'yellow', icon: 'quote-right', text: 'Available on request — we\'ll source it for you' },
+      'out_of_stock': { label: 'Out of Stock', color: 'red', icon: 'times-circle', text: 'Currently unavailable — notify me when available' }
+    };
+    var status = statusInfo[orderingType] || statusInfo['available'];
+    var statusHtml = '<div class="flex items-center gap-2 mb-5 p-3 rounded-xl bg-' + status.color + '-50 border border-' + status.color + '-200">' +
+      '<i class="fas fa-' + status.icon + ' text-' + status.color + '-600 text-xl"></i>' +
+      '<div><div class="font-bold text-' + status.color + '-700 text-sm">' + status.label + '</div>' +
+      '<div class="text-xs text-' + status.color + '-600">' + status.text + '</div></div></div>';
+
+    // Action buttons based on ordering type
+    var actionHtml = '';
+    if(orderingType === 'on_request'){
+      // Request a quote — link to sourcing page
+      actionHtml = '<a href="/sourcing?product=' + encodeURIComponent(p.name) + '" class="detail-btn w-full mb-3" style="background:#f59e0b;color:#fff"><i class="fas fa-quote-right mr-2"></i>Request a Quote</a>' +
+        '<p class="text-sm text-gray-500 text-center mb-3">This product is available on request. We\'ll research suppliers and send you a quotation.</p>';
+    } else if(orderingType === 'out_of_stock'){
+      // Out of stock — notify button
+      actionHtml = '<button onclick="alert(\'We\'ll notify you when this product is back in stock!\')" class="detail-btn w-full mb-3" style="background:#6b7280;color:#fff"><i class="fas fa-bell mr-2"></i>Notify Me When Available</button>';
+    } else {
+      // Available or pre-order — standard buttons
+      var addLabel = orderingType === 'pre_order' ? 'Pre-Order Now' : 'Add to cart';
+      var addColor = orderingType === 'pre_order' ? 'background:#3b82f6;color:#fff' : '';
+      actionHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">' +
+        '<button onclick="window.ctwDetail.addToCart(\''+p.id+'\')" class="detail-btn detail-btn-add" style="' + addColor + '"><i class="fas fa-cart-plus"></i> ' + addLabel + '</button>' +
+        '<button onclick="window.ctwDetail.buyNow(\''+p.id+'\')" class="detail-btn detail-btn-buy"><i class="fas fa-bolt"></i> Buy now</button>' +
+      '</div>';
+    }
 
     wrap.innerHTML =
       '<div class="grid md:grid-cols-2 gap-8">'+
@@ -209,15 +242,15 @@
           '<div class="flex gap-2 mb-3">'+discBadge+newBadge+'<span class="text-yellow-600 text-xs font-bold uppercase tracking-wide">'+p.sub+'</span></div>'+
           '<h1 class="text-2xl md:text-3xl font-extrabold mb-3">'+p.name+'</h1>'+
           '<div class="flex items-center gap-2 mb-4">'+stars(p.rating)+'<span class="text-sm text-gray-500">'+p.rating+' ('+p.reviews+' reviews)</span></div>'+
-          '<div class="flex items-center mb-5"><span class="text-3xl font-extrabold">'+money(p.price)+'</span>'+oldPrice+saveAmount+'</div>'+
+          '<div class="flex items-center mb-4"><span class="text-3xl font-extrabold">'+money(p.price)+'</span>'+oldPrice+saveAmount+'</div>'+
+          statusHtml +
           '<p class="text-gray-600 mb-6 leading-relaxed">'+p.desc+'</p>'+
-          // Quantity + stock
-          '<div class="flex items-center gap-4 mb-6"><span class="font-semibold text-gray-700">Quantity:</span><div class="qty-sel"><button onclick="window.ctwDetail.qty(-1)">-</button><span id="qtyVal">1</span><button onclick="window.ctwDetail.qty(1)">+</button></div><span class="text-green-600 text-sm font-semibold"><i class="fas fa-check-circle"></i> In stock</span></div>'+
+          // Quantity + stock (only for available and pre_order)
+          (orderingType === 'available' || orderingType === 'pre_order'
+            ? '<div class="flex items-center gap-4 mb-6"><span class="font-semibold text-gray-700">Quantity:</span><div class="qty-sel"><button onclick="window.ctwDetail.qty(-1)">-</button><span id="qtyVal">1</span><button onclick="window.ctwDetail.qty(1)">+</button></div><span class="text-'+status.color+'-600 text-sm font-semibold"><i class="fas fa-'+status.icon+'"></i> '+status.text+'</span></div>'
+            : '')+
           // Actions
-          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">'+
-            '<button onclick="window.ctwDetail.addToCart(\''+p.id+'\')" class="detail-btn detail-btn-add"><i class="fas fa-cart-plus"></i> Add to cart</button>'+
-            '<button onclick="window.ctwDetail.buyNow(\''+p.id+'\')" class="detail-btn detail-btn-buy"><i class="fas fa-bolt"></i> Buy now</button>'+
-          '</div>'+
+          actionHtml+
           '<a href="https://wa.me/'+WA_NUMBER+'?text='+waMsg+'" target="_blank" class="detail-btn detail-btn-wa w-full mb-6"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>'+
           // Trust badges
           '<div class="grid grid-cols-3 gap-3 pt-5 border-t border-gray-100 text-center">'+
@@ -228,6 +261,8 @@
           // Specs
           '<div class="mt-6 bg-gray-50 rounded-xl p-4">'+
             '<h3 class="font-bold mb-2 text-sm"><i class="fas fa-circle-info text-yellow-600"></i> Specifications</h3>'+
+            '<div class="spec-row"><div class="k">Availability</div><div class="v">'+status.label+'</div></div>'+
+            (p.estimated_arrival ? '<div class="spec-row"><div class="k">Est. Arrival</div><div class="v">'+p.estimated_arrival+'</div></div>' : '')+
             '<div class="spec-row"><div class="k">Category</div><div class="v">'+p.sub+'</div></div>'+
             '<div class="spec-row"><div class="k">Rating</div><div class="v">'+p.rating+' / 5 ('+p.reviews+' reviews)</div></div>'+
             '<div class="spec-row"><div class="k">Condition</div><div class="v">Brand new</div></div>'+

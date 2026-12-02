@@ -240,6 +240,10 @@
           </div>
           <p class="auth-err" data-error="loginPwd"></p>
         </div>
+        <label class="auth-terms" style="margin-bottom:0;padding:.7rem;font-size:.8rem">
+          <input type="checkbox" id="loginStay" checked>
+          <span>Stay signed in on this device</span>
+        </label>
         <div class="flex justify-end mb-4">
           <button type="button" class="auth-link" onclick="authUI.showForgot()">Forgot password?</button>
         </div>
@@ -661,8 +665,17 @@
       vbtn.disabled = false; vbtn.innerHTML = '<i class="fas fa-check-circle"></i> Verify';
       if(r.ok){
         clearInterval(otpTimer);
-        toast(r.message || 'Email verified! You can now log in.');
-        setTimeout(function(){ otpCtx = null; switchTab('login'); var loginId = document.getElementById('loginId'); if(loginId){ loginId.value = ''; loginId.focus(); } }, 900);
+        if(r.token && r.user){
+          // Auto-login after email verification — no need to re-enter credentials
+          api.setToken(r.token);
+          api.setUser(r.user);
+          toast(r.message || 'Account verified — you are now signed in.');
+          if(window.ctw && window.ctw.updateUserUI) window.ctw.updateUserUI();
+          setTimeout(function(){ otpCtx = null; window.location.href = '/'; }, 900);
+        } else {
+          toast(r.message || 'Email verified! You can now log in.');
+          setTimeout(function(){ otpCtx = null; switchTab('login'); var loginId = document.getElementById('loginId'); if(loginId){ loginId.value = ''; loginId.focus(); } }, 900);
+        }
       } else { toast(r.message || 'Incorrect code', true); }
     });
   }
@@ -722,6 +735,57 @@
   }
   document.addEventListener('DOMContentLoaded', function(){
     switchTab('login');
+
+    // ---- Phone auto-formatting: 0712 345 678 ----
+    function formatPhone(v){
+      var d = v.replace(/\D/g,'');
+      if(d.indexOf('254') === 0) d = '0' + d.slice(3);
+      else if(d.indexOf('+254') === 0) d = '0' + d.slice(4);
+      if(d.length > 1 && d.indexOf('0') !== 0) d = '0' + d;
+      if(d.length <= 4) return d;
+      if(d.length <= 7) return d.slice(0,4) + ' ' + d.slice(4);
+      return d.slice(0,4) + ' ' + d.slice(4,7) + ' ' + d.slice(7,11);
+    }
+    ['loginId','suPhone'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){
+        el.addEventListener('input', function(){
+          el.value = formatPhone(el.value);
+          showErr(el.id, '');
+        });
+      }
+    });
+
+    // ---- Inline validation on blur; clear errors on typing ----
+    function bindField(fieldId, check){
+      var el = document.getElementById(fieldId);
+      if(!el) return;
+      el.addEventListener('input', function(){ showErr(fieldId, ''); });
+      el.addEventListener('blur', function(){
+        if(el.value.trim()){
+          var r = check(el.value.trim());
+          if(r) showErr(fieldId, r);
+        }
+      });
+    }
+    bindField('loginId', function(v){
+      if(!authApi.isPhone(v) && !authApi.isEmail(v)) return 'Enter a valid phone number or email';
+      return null;
+    });
+    bindField('suPhone', function(v){
+      if(!authApi.isPhone(v)) return 'Enter a valid Kenyan phone number (e.g. 0712 345 678)';
+      return null;
+    });
+    bindField('suEmail', function(v){
+      if(!authApi.isEmail(v)) return 'Enter a valid email address';
+      return null;
+    });
+    bindField('suConfirm', function(v){
+      var pwd = document.getElementById('suPwd');
+      if(pwd && pwd.value && v !== pwd.value) return 'Passwords do not match';
+      return null;
+    });
+
     var suPwd = document.getElementById('suPwd');
     if(suPwd) suPwd.addEventListener('input', function(){ paintStrength(scorePassword(suPwd.value)); updatePwdReqs(suPwd.value); });
     if(window.ctw && window.ctw.updateUserUI) window.ctw.updateUserUI();

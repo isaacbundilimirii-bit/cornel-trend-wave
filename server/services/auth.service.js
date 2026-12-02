@@ -143,10 +143,13 @@ async function verifyOtp({ identifier, code, purpose = 'verify' }) {
 
   await query('UPDATE otps SET verified = TRUE WHERE id = $1', [row.id]);
 
-  // For signup verification, mark the user verified. NO token is issued —
-  // the user is redirected to the login screen to sign in with credentials.
+  // For signup/login verification, mark the user verified and auto-issue a
+  // JWT so the user is signed in immediately instead of being sent back to
+  // the login screen to re-enter credentials.
   if (purpose === 'verify') {
     await query('UPDATE users SET verified = TRUE WHERE id = $1', [user.id]);
+    const token = signToken(user);
+    return { ok: true, token, user: publicUser(user) };
   }
   return { ok: true };
 }

@@ -17,99 +17,108 @@
   <div id="topBar" class="header-section top-bar text-xs py-2"><div class="container mx-auto px-4 text-center"><i class="fas fa-truck mr-1"></i> Free delivery over Ksh 3,000 · <i class="fas fa-phone ml-2 mr-1"></i> +254 759 051 333</div></div>
   <div id="logoSection" class="header-section py-4 md:py-3"><div class="container mx-auto px-4 flex items-center justify-between gap-4">
     <a href="/" class="flex items-center gap-3"><img src="images/logo.jpeg" alt="Next Wave Trends" class="logo-img" loading="lazy"><span class="brand-name">Next Wave<span class="accent">Trends</span></span></a>
-    <form class="flex-1 max-w-md hidden md:block" onsubmit="return false"><div class="relative"><i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i><input class="search-input" placeholder="Search electronics, fashion..."></div></form>
     <div class="flex items-center gap-3">
       <a href="/cart" class="relative text-xl text-gray-800"><i class="fas fa-shopping-bag"></i><span class="cart-badge hidden" data-cart-badge>0</span></a>
-      <a href="#" class="hidden md:inline-flex cute-btn border-2 border-yellow-300 px-4 py-2 text-sm text-yellow-700">Login</a>
+      <a href="/login" class="hidden md:inline-flex cute-btn border-2 border-yellow-300 px-4 py-2 text-sm text-yellow-700">Login</a>
       <button id="menuBtn" class="md:hidden text-2xl text-gray-800"><i class="fas fa-bars"></i></button>
     </div>
   </div></div>
-  <div id="mainNav" class="header-section hidden md:block py-2"><div class="container mx-auto px-4"><nav class="flex items-center justify-center gap-8 text-sm font-semibold uppercase tracking-wide">
+  <div id="mainNav" class="header-section hidden md:block py-2"><div class="container mx-auto px-4"><nav class="flex items-center justify-center gap-6 text-sm font-semibold uppercase tracking-wide">
     <a href="/" class="text-gray-600 hover:text-yellow-700">Home</a>
     <a href="/products" class="text-yellow-700">Shop</a>
-    <a href="/products#electronics" class="text-gray-600 hover:text-yellow-700">Electronics</a>
-    <a href="/products#fashion" class="text-gray-600 hover:text-yellow-700">Fashion</a>
+    <a href="/products?cat=cat_electronics" class="text-gray-600 hover:text-yellow-700">Electronics</a>
+    <a href="/products?cat=cat_fashion" class="text-gray-600 hover:text-yellow-700">Fashion</a>
+    <a href="/products?cat=cat_home_kitchen" class="text-gray-600 hover:text-yellow-700">Home & Kitchen</a>
+    <a href="/products?cat=cat_baby" class="text-gray-600 hover:text-yellow-700">Baby & Kids</a>
     <a href="/about" class="text-gray-600 hover:text-yellow-700">About</a>
     <a href="/contact" class="text-gray-600 hover:text-yellow-700">Contact</a>
   </nav></div></div>
 </div>
 <div id="menuOverlay" class="mobile-menu-overlay"></div>
 <aside id="mobileMenu" class="mobile-menu p-6"><div class="flex items-center justify-between mb-6"><div class="flex items-center gap-3"><img src="images/logo.jpeg" alt="Next Wave Trends" class="logo-img" loading="lazy"><span class="font-extrabold">Next Wave Trends</span></div><button id="menuClose" class="text-2xl"><i class="fas fa-times"></i></button></div>
-<nav class="flex flex-col gap-2 text-lg font-semibold"><a href="/" class="py-2">Home</a><a href="/products" class="py-2 text-yellow-700">Shop</a><a href="/products#electronics" class="py-2">Electronics</a><a href="/products#fashion" class="py-2">Fashion</a><a href="/about" class="py-2">About</a><a href="/contact" class="py-2">Contact</a></nav></aside>
+<nav class="flex flex-col gap-2 text-lg font-semibold">
+  <a href="/" class="py-2">Home</a>
+  <a href="/products" class="py-2 text-yellow-700">Shop</a>
+  <a href="/products?cat=cat_electronics" class="py-2"><i class="fas fa-bolt w-5"></i>Electronics</a>
+  <a href="/products?cat=cat_fashion" class="py-2"><i class="fas fa-shirt w-5"></i>Fashion</a>
+  <a href="/products?cat=cat_home_kitchen" class="py-2"><i class="fas fa-house w-5"></i>Home & Kitchen</a>
+  <a href="/products?cat=cat_beauty" class="py-2"><i class="fas fa-spray-can w-5"></i>Beauty</a>
+  <a href="/products?cat=cat_baby" class="py-2"><i class="fas fa-baby w-5"></i>Baby & Kids</a>
+  <a href="/products?cat=cat_automotive" class="py-2"><i class="fas fa-car w-5"></i>Automotive</a>
+  <a href="/products?cat=cat_office" class="py-2"><i class="fas fa-briefcase w-5"></i>Office & Lifestyle</a>
+  <a href="/about" class="py-2">About</a>
+  <a href="/contact" class="py-2">Contact</a>
+</nav></aside>
 
 <main class="fade-in pt-32 pb-20 px-4" style="width:100%;max-width:100%;overflow-x:hidden">
   <div class="container mx-auto">
-    <div class="text-center mb-8">
+    <div class="text-center mb-6">
       <span class="section-eyebrow">Shop all</span>
-      <h1 class="section-title text-3xl md:text-4xl">Everything <span class="cute-grad-gold-text">trendy</span>, in one place</h1>
-      <p class="text-gray-500 mt-3">Electronics & fashion · order online · delivery or pickup</p>
+      <h1 class="section-title text-3xl md:text-4xl" id="pageTitle">Everything <span class="cute-grad-gold-text">trendy</span>, in one place</h1>
+      <p class="text-gray-500 mt-3" id="pageSubtitle">Electronics, fashion, home, beauty, baby & more · order online · delivery or pickup</p>
     </div>
 
-    <!-- Filter buttons -->
-    <div class="flex flex-wrap justify-center gap-2 mb-6">
-      <button onclick="ctw.filter('all')" class="cute-btn cute-grad-gold text-white px-5 py-2 text-sm" data-filter="all">All</button>
-      <button onclick="ctw.filter('electronics')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-filter="electronics"><i class="fas fa-bolt mr-1"></i>Electronics</button>
-      <button onclick="ctw.filter('fashion')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-filter="fashion"><i class="fas fa-shirt mr-1"></i>Fashion</button>
-      <button onclick="ctw.filterBySub('phones')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-filter="phones"><i class="fas fa-mobile mr-1"></i>Phones</button>
-      <button onclick="ctw.filterBySub('audio')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-filter="audio"><i class="fas fa-headphones mr-1"></i>Audio</button>
-      <button onclick="ctw.filterBySub('shoes')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-filter="shoes"><i class="fas fa-shoe-prints mr-1"></i>Shoes</button>
+    <!-- Category filter buttons -->
+    <div class="flex flex-wrap justify-center gap-2 mb-4" id="catFilters">
+      <button onclick="shop.filterCategory('all')" class="cute-btn cute-grad-gold text-white px-5 py-2 text-sm" data-cat="all">All</button>
+      <button onclick="shop.filterCategory('cat_electronics')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-cat="cat_electronics"><i class="fas fa-bolt mr-1"></i>Electronics</button>
+      <button onclick="shop.filterCategory('cat_fashion')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-cat="cat_fashion"><i class="fas fa-shirt mr-1"></i>Fashion</button>
+      <button onclick="shop.filterCategory('cat_home_kitchen')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-cat="cat_home_kitchen"><i class="fas fa-house mr-1"></i>Home & Kitchen</button>
+      <button onclick="shop.filterCategory('cat_beauty')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-cat="cat_beauty"><i class="fas fa-spray-can mr-1"></i>Beauty</button>
+      <button onclick="shop.filterCategory('cat_baby')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-cat="cat_baby"><i class="fas fa-baby mr-1"></i>Baby & Kids</button>
+      <button onclick="shop.filterCategory('cat_automotive')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-cat="cat_automotive"><i class="fas fa-car mr-1"></i>Automotive</button>
+      <button onclick="shop.filterCategory('cat_office')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-cat="cat_office"><i class="fas fa-briefcase mr-1"></i>Office</button>
+      <button onclick="shop.filterCategory('cat_wholesale')" class="cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm" data-cat="cat_wholesale"><i class="fas fa-warehouse mr-1"></i>Wholesale</button>
     </div>
 
-    <!-- Sort options -->
-    <div class="flex flex-wrap justify-center gap-2 mb-10">
+    <!-- Availability filter -->
+    <div class="flex flex-wrap justify-center gap-2 mb-4">
+      <button onclick="shop.filterAvailability('all')" class="cute-btn bg-gray-100 text-gray-700 px-4 py-1.5 text-xs" data-avail="all">All Status</button>
+      <button onclick="shop.filterAvailability('available')" class="cute-btn bg-green-100 text-green-700 px-4 py-1.5 text-xs" data-avail="available"><i class="fas fa-check-circle mr-1"></i>Available</button>
+      <button onclick="shop.filterAvailability('pre_order')" class="cute-btn bg-blue-100 text-blue-700 px-4 py-1.5 text-xs" data-avail="pre_order"><i class="fas fa-clock mr-1"></i>Pre-Order</button>
+      <button onclick="shop.filterAvailability('on_request')" class="cute-btn bg-yellow-100 text-yellow-700 px-4 py-1.5 text-xs" data-avail="on_request"><i class="fas fa-quote-right mr-1"></i>On Request</button>
+    </div>
+
+    <!-- Sort -->
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
       <span class="text-sm font-semibold text-gray-600 flex items-center">Sort by:</span>
-      <button onclick="ctw.sortBy('price-asc')" class="cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs">Price: Low to High</button>
-      <button onclick="ctw.sortBy('price-desc')" class="cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs">Price: High to Low</button>
-      <button onclick="ctw.sortBy('rating')" class="cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs">Top Rated</button>
-      <button onclick="ctw.sortBy('newest')" class="cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs">Newest</button>
+      <button onclick="shop.sortBy('price-asc')" class="cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs" data-sort="price-asc">Price: Low to High</button>
+      <button onclick="shop.sortBy('price-desc')" class="cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs" data-sort="price-desc">Price: High to Low</button>
+      <button onclick="shop.sortBy('rating')" class="cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs" data-sort="rating">Top Rated</button>
     </div>
 
-    <!-- Delivery & pickup banner -->
-    <div class="cute-grad-gold rounded-3xl p-6 text-white mb-12">
+    <!-- Delivery banner -->
+    <div class="cute-grad-gold rounded-3xl p-6 text-white mb-10">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-        <div class="flex items-center gap-3"><i class="fas fa-truck-fast text-2xl"></i><div><div class="font-bold">Home Delivery</div><div class="text-white/80 text-sm">Same-day Nairobi · 1–2 days countrywide</div></div></div>
+        <div class="flex items-center gap-3"><i class="fas fa-truck-fast text-2xl"></i><div><div class="font-bold">Home Delivery</div><div class="text-white/80 text-sm">Same-day Nairobi · 1-2 days countrywide</div></div></div>
         <div class="hidden md:block w-px h-10 bg-white/30"></div>
-        <div class="flex items-center gap-3"><i class="fas fa-store text-2xl"></i><div><div class="font-bold">Pickup</div><div class="text-white/80 text-sm">Collect at Eastleigh 9th Street, Nairobi — free</div></div></div>
+        <div class="flex items-center gap-3"><i class="fas fa-store text-2xl"></i><div><div class="font-bold">Free Pickup</div><div class="text-white/80 text-sm">Collect at our Nairobi shop</div></div></div>
         <div class="hidden md:block w-px h-10 bg-white/30"></div>
-        <div class="flex items-center gap-3"><i class="fas fa-shield-alt text-2xl"></i><div><div class="font-bold">Secure Payment</div><div class="text-white/80 text-sm">MPesa · Card · Cash on Delivery</div></div></div>
-      </div>
-      <div class="mt-4 pt-4 border-t border-white/20 text-sm text-white/80">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div><i class="fas fa-check-circle mr-2"></i>Free delivery on orders over Ksh 3,000</div>
-          <div><i class="fas fa-check-circle mr-2"></i>Same-day delivery for Nairobi (order before 2 PM)</div>
-          <div><i class="fas fa-check-circle mr-2"></i>7-day return policy for electronics</div>
-        </div>
+        <div class="flex items-center gap-3"><i class="fas fa-globe text-2xl"></i><div><div class="font-bold">Product Sourcing</div><div class="text-white/80 text-sm">Seen it elsewhere? We'll source it!</div></div></div>
       </div>
     </div>
 
-    <!-- Electronics -->
-    <section id="electronics" class="mb-14">
-      <div class="flex items-end justify-between mb-6"><div><span class="section-eyebrow"><i class="fas fa-bolt"></i> Electronics</span><h2 class="section-title text-2xl">Phones, audio & accessories</h2></div></div>
-      <div id="electronicsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"></div>
-    </section>
+    <!-- Products grid -->
+    <div id="productsGrid" class="prod-grid"></div>
 
-    <!-- Fashion -->
-    <section id="fashion">
-      <div class="flex items-end justify-between mb-6"><div><span class="section-eyebrow"><i class="fas fa-shirt"></i> Fashion</span><h2 class="section-title text-2xl">Tops, bottoms & shoes</h2></div></div>
-      <div id="fashionGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"></div>
-    </section>
-
-    <!-- Filtered results -->
-    <section id="filteredSection" class="hidden">
-      <h2 class="section-title text-2xl mb-6" id="filteredTitle">Results</h2>
-      <div id="filteredGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"></div>
-    </section>
+    <!-- No results -->
+    <div id="noResults" class="hidden text-center py-16">
+      <i class="fas fa-magnifying-glass text-5xl text-yellow-500 mb-4"></i>
+      <h2 class="text-xl font-bold mb-2">No products found</h2>
+      <p class="text-gray-500 mb-5">Try a different category or availability filter.</p>
+      <a href="/sourcing" class="cute-btn cute-grad-gold text-white px-6 py-3"><i class="fas fa-globe mr-2"></i>Request a Product Instead</a>
+    </div>
   </div>
 </main>
 
 <footer class="px-4 pt-14 pb-28 md:pb-10"><div class="container mx-auto grid md:grid-cols-4 gap-10">
-  <div><div class="flex items-center gap-3 mb-4"><img src="images/logo.jpeg" alt="Next Wave Trends" class="logo-img" loading="lazy"><span class="font-extrabold text-lg text-white">Next Wave Trends</span></div><p class="text-white/60 text-sm">Electronics & fashion, delivered with love across Kenya.</p></div>
-  <div><h4 class="font-bold mb-4">Shop</h4><ul class="space-y-2 text-sm text-white/60"><li><a href="/products#electronics" class="hover:text-white">Electronics</a></li><li><a href="/products#fashion" class="hover:text-white">Fashion</a></li><li><a href="/products" class="hover:text-white">All products</a></li></ul></div>
-  <div><h4 class="font-bold mb-4">Company</h4><ul class="space-y-2 text-sm text-white/60"><li><a href="/about" class="hover:text-white">About</a></li><li><a href="/contact" class="hover:text-white">Contact</a></li></ul></div>
-  <div><h4 class="font-bold mb-4">Reach us</h4><ul class="space-y-2 text-sm text-white/60"><li><i class="fas fa-phone mr-2"></i>+254 759 051 333</li><li><i class="fas fa-envelope mr-2"></i>sales@nextwavetrends.co.ke</li><li><i class="fas fa-location-dot mr-2"></i>Eastleigh 9th Street, Nairobi, Kenya</li></ul></div>
+  <div><div class="flex items-center gap-3 mb-4"><img src="images/logo.jpeg" alt="Next Wave Trends" class="logo-img" loading="lazy"><span class="font-extrabold text-lg text-white">Next Wave Trends</span></div><p class="text-white/60 text-sm">Discover. Shop. Request. Source.</p></div>
+  <div><h4 class="font-bold mb-4">Shop</h4><ul class="space-y-2 text-sm text-white/60"><li><a href="/products?cat=cat_electronics" class="hover:text-white">Electronics</a></li><li><a href="/products?cat=cat_fashion" class="hover:text-white">Fashion</a></li><li><a href="/products" class="hover:text-white">All products</a></li></ul></div>
+  <div><h4 class="font-bold mb-4">Company</h4><ul class="space-y-2 text-sm text-white/60"><li><a href="/about" class="hover:text-white">About</a></li><li><a href="/contact" class="hover:text-white">Contact</a></li><li><a href="/sourcing" class="hover:text-white">Request a Product</a></li></ul></div>
+  <div><h4 class="font-bold mb-4">Reach us</h4><ul class="space-y-2 text-sm text-white/60"><li><i class="fas fa-phone mr-2"></i>+254 759 051 333</li><li><i class="fas fa-envelope mr-2"></i>hello@nextwavetrends.co.ke</li><li><i class="fas fa-location-dot mr-2"></i>Nairobi, Kenya</li></ul></div>
 </div><div class="container mx-auto mt-10 pt-6 border-t border-white/10 text-center text-white/50 text-sm">© 2026 Next Wave Trends</div></footer>
 
-<div id="toast" class="toast"><i class="fas fa-check-circle text-yellow-500"></i><span id="toastMsg">Added!</span></div>
+<div id="toast" class="toast"><i class="fas fa-check-circle text-yellow-500"></i><span id="toastMsg"></span></div>
 <nav class="bottom-nav md:hidden"><div>
   <a href="/" class="bottom-nav-item"><i class="fas fa-house"></i><span>Home</span></a>
   <a href="/products" class="bottom-nav-item active"><i class="fas fa-bag-shopping"></i><span>Shop</span></a>
@@ -120,109 +129,145 @@
 <script src="js/app.js"></script>
 <script>
 (function(){
-  function money(n){return 'Ksh '+Number(n).toLocaleString('en-KE');}
-  
+  'use strict';
+  var WA = '254759051333';
+  function money(n){ return 'Ksh ' + Number(n).toLocaleString('en-KE'); }
+  function stars(r){ var s=''; for(var i=1;i<=5;i++){ s+='<i class="fas fa-star '+(i<=Math.round(r)?'text-yellow-400':'text-gray-300')+'"></i>'; } return s; }
+
   function productCard(p){
-    var badge=p.badge?'<span class="badge-cute">'+p.badge+'</span>':'';
-    var discBadge = p.oldPrice ? '<span class="discount-badge">-' + Math.round((1 - p.price/p.oldPrice)*100) + '%</span>' : '';
+    var disc = p.oldPrice ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
+    var discBadge = disc>0 ? '<span class="discount-badge">-'+disc+'%</span>' : '';
+    var newBadge = p.badge==='New' ? '<span class="new-badge">NEW</span>' : '';
     var oldPrice = p.oldPrice ? '<span class="old-price">'+money(p.oldPrice)+'</span>' : '';
     var waMsg = encodeURIComponent('Hello Next Wave Trends!\n\nI want to order:\n*'+p.name+'*\nPrice: '+money(p.price)+'\n\nIs it available?');
-    var WA = '254759051333';
-    return '<div class="prod-card cute-card">'+
-      '<a href="/product?id='+p.id+'" class="block">'+
-      '<div class="img-wrap">'+
-        badge+discBadge+
-        '<button class="wish-btn" onclick="event.preventDefault();this.classList.toggle(\'active\')"><i class="fas fa-heart"></i></button>'+
-        '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+
-      '</div>'+
-      '<div class="body">'+
-        '<div class="name">'+p.name+'</div>'+
-        '<div class="rating"><i class="fas fa-star text-yellow-400"></i> '+p.rating+' ('+p.reviews+')</div>'+
-        '<div class="price-row"><span class="price">'+money(p.price)+'</span>'+oldPrice+'</div>'+
-      '</div></a>'+
-      '<div class="px-3 pb-3 flex gap-1.5">'+
-        '<button onclick="ctw.addToCart(\''+p.id+'\')" class="add-btn flex-1"><i class="fas fa-cart-plus"></i> <span class="hidden sm:inline">Add to cart</span><span class="sm:hidden">Add</span></button>'+
-        '<a href="https://wa.me/'+WA+'?text='+waMsg+'" target="_blank" class="add-btn wa-btn" title="Order on WhatsApp"><i class="fab fa-whatsapp"></i></a>'+
-      '</div>'+
-    '</div>';
+    var orderingType = p.ordering_type || p.orderingType || 'available';
+    var statusBadge = '';
+    if(orderingType === 'pre_order') statusBadge = '<span class="status-badge status-pre-order">PRE-ORDER</span>';
+    else if(orderingType === 'on_request') statusBadge = '<span class="status-badge status-on-request">ON REQUEST</span>';
+    else if(orderingType === 'out_of_stock') statusBadge = '<span class="status-badge status-out-stock">OUT OF STOCK</span>';
+    else statusBadge = '<span class="status-badge status-available">AVAILABLE</span>';
+
+    var addBtn = '';
+    if(orderingType === 'on_request'){
+      addBtn = '<a href="/sourcing" class="add-btn flex-1" style="background:#f59e0b;color:#fff"><i class="fas fa-quote-right"></i> Request Quote</a>';
+    } else if(orderingType === 'pre_order'){
+      addBtn = '<button onclick="ctw.addToCart(\''+p.id+'\')" class="add-btn flex-1" style="background:#3b82f6;color:#fff"><i class="fas fa-clock"></i> Pre-Order</button>';
+    } else if(orderingType === 'out_of_stock'){
+      addBtn = '<button disabled class="add-btn flex-1 opacity-50 cursor-not-allowed">Sold out</button>';
+    } else {
+      addBtn = '<button onclick="ctw.addToCart(\''+p.id+'\')" class="add-btn flex-1"><i class="fas fa-cart-plus"></i> Add to cart</button>';
+    }
+
+    return '<div class="prod-card cute-card">' +
+      '<a href="/product?id='+p.id+'" class="block relative">' +
+      '<div class="img-wrap relative">' + discBadge + newBadge + statusBadge +
+        '<button class="wish-btn" onclick="event.preventDefault();this.classList.toggle(\'active\')"><i class="fas fa-heart"></i></button>' +
+        '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">' +
+      '</div>' +
+      '<div class="body">' +
+        '<div class="name">'+p.name+'</div>' +
+        '<div class="rating">'+stars(p.rating)+' <span>'+p.rating+' ('+p.reviews+')</span></div>' +
+        '<div class="price-row"><span class="price">'+money(p.price)+'</span>'+oldPrice+'</div>' +
+      '</div></a>' +
+      '<div class="px-3 pb-3 flex gap-1.5">' +
+        addBtn +
+        '<a href="https://wa.me/'+WA+'?text='+waMsg+'" target="_blank" class="add-btn wa-btn" title="Order on WhatsApp"><i class="fab fa-whatsapp"></i></a>' +
+      '</div></div>';
   }
 
-  function filter(cat){
-    document.querySelectorAll('[data-filter]').forEach(function(b){ b.className='cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm'; });
-    var btn=document.querySelector('[data-filter="'+cat+'"]'); if(btn) btn.className='cute-btn cute-grad-gold text-white px-5 py-2 text-sm';
-    currentCat = cat;
-    // Reset sort highlight when changing filter
-    currentSort = null;
-    document.querySelectorAll('[onclick^="ctw.sortBy"]').forEach(function(b){ b.className = 'cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs'; });
-    renderCurrent();
-  }
-
-  function filterBySub(sub){
-    document.querySelectorAll('[data-filter]').forEach(function(b){ b.className='cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm'; });
-    var btn=document.querySelector('[data-filter="'+sub+'"]'); if(btn) btn.className='cute-btn cute-grad-gold text-white px-5 py-2 text-sm';
-    currentCat = sub.toLowerCase();
-    currentSort = null;
-    document.querySelectorAll('[onclick^="ctw.sortBy"]').forEach(function(b){ b.className = 'cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs'; });
-    renderCurrent();
-  }
-
-  // Track the current filter state so sort can apply to the right products
-  var currentCat = 'all'; // 'all' | 'electronics' | 'fashion' | a sub-category
+  var currentCat = 'all';
+  var currentAvail = 'all';
   var currentSort = null;
 
-  function getFilteredItems(){
-    if(currentCat === 'all') return window.CTW_PRODUCTS.slice();
-    if(currentCat === 'electronics') return window.CTW_PRODUCTS.filter(function(p){return p.cat==='electronics';});
-    if(currentCat === 'fashion') return window.CTW_PRODUCTS.filter(function(p){return p.cat==='fashion';});
-    // sub-category filter
-    return window.CTW_PRODUCTS.filter(function(p){return (p.sub||'').toLowerCase() === currentCat;});
-  }
+  var catNames = {
+    'cat_electronics': 'Electronics & Gadgets',
+    'cat_fashion': 'Fashion',
+    'cat_home_kitchen': 'Home & Kitchen',
+    'cat_beauty': 'Beauty & Personal Care',
+    'cat_baby': 'Baby & Children',
+    'cat_automotive': 'Automotive Accessories',
+    'cat_office': 'Office, School & Lifestyle',
+    'cat_wholesale': 'Wholesale & Bulk Orders'
+  };
 
-  function applySort(items){
-    if(!currentSort) return items;
-    var s = currentSort;
-    if(s==='price-asc') return items.sort(function(a,b){return a.price-b.price;});
-    if(s==='price-desc') return items.sort(function(a,b){return b.price-a.price;});
-    if(s==='rating') return items.sort(function(a,b){return b.rating-a.rating;});
-    if(s==='newest') return items.sort(function(a,b){return String(b.id).localeCompare(String(a.id));});
+  function getFiltered(){
+    var items = window.CTW_PRODUCTS.slice();
+    if(currentCat !== 'all') items = items.filter(function(p){ return p.cat === currentCat; });
+    if(currentAvail !== 'all') items = items.filter(function(p){ return (p.ordering_type || p.orderingType || 'available') === currentAvail; });
+    if(currentSort === 'price-asc') items.sort(function(a,b){ return a.price - b.price; });
+    else if(currentSort === 'price-desc') items.sort(function(a,b){ return b.price - a.price; });
+    else if(currentSort === 'rating') items.sort(function(a,b){ return b.rating - a.rating; });
     return items;
   }
 
-  function renderCurrent(){
-    var items = getFilteredItems();
-    items = applySort(items);
-    if(currentCat === 'all'){
-      document.getElementById('filteredSection').classList.add('hidden');
-      document.getElementById('electronics').classList.remove('hidden');
-      document.getElementById('fashion').classList.remove('hidden');
-      document.getElementById('electronicsGrid').innerHTML = items.filter(function(p){return p.cat==='electronics';}).map(productCard).join('');
-      document.getElementById('fashionGrid').innerHTML = items.filter(function(p){return p.cat==='fashion';}).map(productCard).join('');
+  function render(){
+    var items = getFiltered();
+    var grid = document.getElementById('productsGrid');
+    var noRes = document.getElementById('noResults');
+    if(items.length === 0){
+      grid.innerHTML = '';
+      noRes.classList.remove('hidden');
     } else {
-      document.getElementById('electronics').classList.add('hidden');
-      document.getElementById('fashion').classList.add('hidden');
-      var sec = document.getElementById('filteredSection'); sec.classList.remove('hidden');
-      var title = currentCat.charAt(0).toUpperCase() + currentCat.slice(1);
-      if(currentCat === 'electronics') title = 'Electronics';
-      if(currentCat === 'fashion') title = 'Fashion';
-      document.getElementById('filteredTitle').textContent = title;
-      document.getElementById('filteredGrid').innerHTML = items.map(productCard).join('');
+      noRes.classList.add('hidden');
+      grid.innerHTML = items.map(productCard).join('');
+    }
+    // Update title
+    var title = document.getElementById('pageTitle');
+    var sub = document.getElementById('pageSubtitle');
+    if(currentCat !== 'all' && catNames[currentCat]){
+      title.innerHTML = catNames[currentCat].replace(/(.+?)( &.+| \(.+)/, '<span class="cute-grad-gold-text">$1</span>$2');
+      sub.textContent = items.length + ' product' + (items.length !== 1 ? 's' : '') + ' available';
+    } else {
+      title.innerHTML = 'Everything <span class="cute-grad-gold-text">trendy</span>, in one place';
+      sub.textContent = items.length + ' products across 8 categories · delivery or pickup';
     }
   }
 
-  function sortBy(type){
-    currentSort = type;
-    // Highlight the active sort button
-    document.querySelectorAll('[onclick^="ctw.sortBy"]').forEach(function(b){
-      b.className = 'cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs';
+  function updateFilterButtons(){
+    document.querySelectorAll('[data-cat]').forEach(function(b){
+      b.className = b.dataset.cat === currentCat
+        ? 'cute-btn cute-grad-gold text-white px-5 py-2 text-sm'
+        : 'cute-btn bg-white border-2 border-yellow-300 text-yellow-700 px-5 py-2 text-sm';
     });
-    var btn = document.querySelector('[onclick="ctw.sortBy(\'' + type + '\')"]');
-    if(btn) btn.className = 'cute-btn cute-grad-gold text-white px-4 py-1.5 text-xs';
-    renderCurrent();
+    document.querySelectorAll('[data-avail]').forEach(function(b){
+      b.className = b.dataset.avail === currentAvail
+        ? 'cute-btn bg-gray-800 text-white px-4 py-1.5 text-xs'
+        : 'cute-btn bg-gray-100 text-gray-700 px-4 py-1.5 text-xs';
+    });
   }
 
-  window.ctw.filter=filter;
-  window.ctw.filterBySub=filterBySub;
-  window.ctw.sortBy=sortBy;
+  window.shop = {
+    filterCategory: function(cat){
+      currentCat = cat;
+      updateFilterButtons();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    filterAvailability: function(avail){
+      currentAvail = avail;
+      updateFilterButtons();
+      render();
+    },
+    sortBy: function(sort){
+      currentSort = sort;
+      document.querySelectorAll('[data-sort]').forEach(function(b){
+        b.className = b.dataset.sort === sort
+          ? 'cute-btn bg-yellow-100 text-yellow-800 border border-yellow-400 px-4 py-1.5 text-xs'
+          : 'cute-btn bg-white border border-gray-300 text-gray-700 px-4 py-1.5 text-xs';
+      });
+      render();
+    }
+  };
+
+  // Check URL for category filter (?cat=cat_electronics)
+  var params = new URLSearchParams(window.location.search);
+  var catParam = params.get('cat');
+  if(catParam){
+    currentCat = catParam;
+    updateFilterButtons();
+  }
+
+  document.addEventListener('DOMContentLoaded', render);
 })();
 </script>
 </body></html>

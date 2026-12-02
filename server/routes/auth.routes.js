@@ -56,13 +56,19 @@ router.post('/otp/verify', asyncHandler(async (req, res) => {
   const v = await svc.verifyOtp({ identifier: id, code, purpose: purpose || 'verify' });
   if (!v.ok) return fail(res, v.message);
 
-  // On signup verification: mark verified (done in service) + send welcome email
+  // On signup/login verification: mark verified (done in service), send
+  // welcome email, and return the auto-issued token so the client can
+  // sign the user in immediately.
   if ((purpose || 'verify') === 'verify') {
     const user = await svc.findUserByIdentifier(id);
     if (user) {
       emailTemplates.sendWelcome({ name: user.name, email: user.email, phone: user.phone })
         .catch(function (e) { console.error('[auth] welcome email failed:', e && e.message); });
-      return ok(res, { message: 'Email verified! You can now log in.' });
+      return ok(res, {
+        message: 'Email verified! You are now signed in.',
+        token: v.token || null,
+        user: v.user || null,
+      });
     }
   }
   return ok(res, { message: 'Verified.' });
