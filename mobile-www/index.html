@@ -448,7 +448,7 @@
       : '<button disabled class="add-btn flex-1 opacity-50 cursor-not-allowed">Sold out</button>';
     return '<div class="prod-card cute-card'+(inStock?'':' opacity-75')+'">'
       + '<a href="product.html?id='+p.id+'" class="block relative">'
-      + '<div class="img-wrap relative">'+discBadge+newBadge+soldOverlay+'<button class="wish-btn" onclick="event.preventDefault();this.classList.toggle(\'active\')"><i class="fas fa-heart"></i></button><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"></div>'
+      + '<div class="img-wrap relative">'+discBadge+newBadge+soldOverlay+'<button class="wish-btn" onclick="event.preventDefault();this.classList.toggle(\'active\')"><i class="fas fa-heart"></i></button><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" onerror="this.onerror=null;this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27300%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%230f0f0f/%27/%3E%3Ccircle cx=%27150%27 cy=%27120%27 r=%2750%27 fill=%27%23f0b000/%27/%3E%3Cpath d=%27M 100 160 Q 150 200 200 160%27 stroke=%27%23f0b000%27 stroke-width=%278%27 fill=%27none/%27/%3E%3C/svg%3E\'"></div>'
       + '<div class="body">'
       + '<div class="name">'+p.name+'</div>'
       + '<div class="rating">'+stars(p.rating)+' <span>'+p.rating+' ('+p.reviews+')</span></div>'

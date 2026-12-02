@@ -191,7 +191,7 @@
     document.getElementById('crumbName').textContent = p.name;
 
     var gallery = images.map(function(src,i){
-      return '<div class="thumb'+(i===0?' active':'')+'" onclick="window.ctwDetail.switchImg(this,\''+src+'\')"><img src="'+src+'" alt=""></div>';
+      return '<div class="thumb'+(i===0?' active':'')+'" onclick="window.ctwDetail.switchImg(this,\''+src+'\')"><img src="'+src+'" alt="" onerror="this.onerror=null;this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27300%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%230f0f0f/%27/%3E%3Ccircle cx=%27150%27 cy=%27120%27 r=%2750%27 fill=%27%23f0b000/%27/%3E%3Cpath d=%27M 100 160 Q 150 200 200 160%27 stroke=%27%23f0b000%27 stroke-width=%278%27 fill=%27none/%27/%3E%3C/svg%3E\'"></div>';
     }).join('');
 
     var waMsg = encodeURIComponent('Hello Next Wave Trends!\n\nI want to order:\n*'+p.name+'*\nPrice: '+money(p.price)+'\n\nIs it available?');
@@ -234,7 +234,7 @@
       '<div class="grid md:grid-cols-2 gap-8">'+
         // Gallery
         '<div class="detail-gallery">'+
-          '<div class="main-img" id="mainImg"><img src="'+images[0]+'" alt="'+p.name+'"></div>'+
+          '<div class="main-img" id="mainImg"><img src="'+images[0]+'" alt="'+p.name+'" onerror="this.onerror=null;this.src=\'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27300%27 viewBox=%270 0 300 300%27%3E%3Crect width=%27300%27 height=%27300%27 fill=%27%230f0f0f/%27/%3E%3Ccircle cx=%27150%27 cy=%27120%27 r=%2750%27 fill=%27%23f0b000/%27/%3E%3Cpath d=%27M 100 160 Q 150 200 200 160%27 stroke=%27%23f0b000%27 stroke-width=%278%27 fill=%27none/%27/%3E%3C/svg%3E\'"></div>'+
           (images.length>1 ? '<div class="thumbs">'+gallery+'</div>' : '')+
         '</div>'+
         // Info
